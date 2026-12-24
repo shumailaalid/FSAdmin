@@ -68,7 +68,7 @@ with col1:
         df_setup = pd.DataFrame(columns=["Code","Description","Quantity","Price"])
         # convert each row to three inputs
         for idx,row in df_setup_orig.iterrows():
-            c1,c2,c_qty,c3 = st.columns([1,3,1,1])
+            c1,c2,c_qty,c3 = st.columns([1,2.4,1.7,0.9])  # Quantity must stay wide: Streamlit hides the - / + buttons in narrow boxes
             if row["Code"] == "A7030":
                 code_options = ["A7030", "A7034"]
                 desc_map = {
