@@ -158,12 +158,13 @@ trash = ":material/delete:" if hasattr(st, "pills") else "🗑️"   # red icon 
 # Quantity and Price must stay wide: Streamlit hides the - / + buttons in narrow boxes
 row_widths = [1.2, 2.3, 1.6, 1.6, 1.1, 0.9]
 
+
 def show_total(col, amount):
     col.markdown(f'<div class="setup-total">&#36;{amount:,.2f}</div>', unsafe_allow_html=True)
 
 with st.expander("🛠️ Setup Charges (Click to Expand)", expanded=False):
     st.header("Setup Charges Breakdown")
-    for c,label in zip(st.columns(row_widths), ["Code","Description","Quantity","Price (&#36;)","Item Total (&#36;)","Action"]):
+    for c,label in zip(st.columns(row_widths), ["Code","Description","Quantity","Price (&#36;)","Item Total","Action"]):
         c.markdown(f'<div class="setup-head">{label}</div>', unsafe_allow_html=True)
     rows, row_ids = [], []
     for idx in ss["default_rows"] + ss["added_rows"]:
